@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Panel | Kushaal G Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+  <!-- ===================== LOGIN SCREEN ===================== -->
+  <div id="loginScreen" class="login-screen">
+    <div class="login-bg">
+      <div class="login-grid"></div>
+    </div>
+
+    <div class="login-card">
+      <div class="login-logo">
+        <span class="admin-logo-text">KG</span><span class="logo-dot">.</span>
+      </div>
+      <h1 class="login-title">Admin Panel</h1>
+      <p class="login-subtitle">Enter your credentials to access messages</p>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="login-field">
+          <label for="adminUsername" class="login-label">Username</label>
+          <div class="login-input-wrap">
+            <span class="login-icon">👤</span>
+            <input
+              type="text"
+              id="adminUsername"
+              class="login-input"
+              placeholder="admin"
+              required
+              autocomplete="username"
+            />
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="adminPassword" class="login-label">Password</label>
+          <div class="login-input-wrap">
+            <span class="login-icon">🔒</span>
+            <input
+              type="password"
+              id="adminPassword"
+              class="login-input"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
+            <button type="button" id="togglePassword" class="toggle-pass" title="Show/Hide Password">👁️</button>
+          </div>
+        </div>
+
+        <div id="loginError" class="login-error hidden"></div>
+
+        <button type="submit" class="login-btn" id="loginBtn">
+          <span id="loginBtnText">Login</span>
+          <span id="loginBtnLoader" class="hidden">Logging in...</span>
+        </button>
+      </form>
+
+      <a href="/" class="back-link">← Back to Portfolio</a>
+    </div>
+  </div>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <div id="dashboard" class="dashboard hidden">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <span class="admin-logo-text">KG</span><span class="logo-dot">.</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="sidebar-link active" id="sidebarMessages">
+          <span class="sb-icon">📬</span>
+          <span>Messages</span>
+          <span class="msg-badge" id="msgBadge">0</span>
+        </a>
+        <a href="/" class="sidebar-link">
+          <span class="sb-icon">🌐</span>
+          <span>View Portfolio</span>
+        </a>
+      </nav>
+      <button class="logout-btn" id="logoutBtn">
+        <span>⬅️</span> Logout
+      </button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dash-main">
+
+      <!-- Header -->
+      <div class="dash-header">
+        <div>
+          <h2 class="dash-title">Contact Messages</h2>
+          <p class="dash-subtitle">All messages submitted through the contact form</p>
+        </div>
+        <div class="dash-header-actions">
+          <div class="dash-stat-pill" id="totalMsgPill">
+            <span id="totalMsgCount">0</span> Total
+          </div>
+          <div class="dash-stat-pill unread-pill" id="unreadMsgPill">
+            <span id="unreadMsgCount">0</span> Unread
+          </div>
+          <button class="refresh-btn" id="refreshBtn" title="Refresh messages">
+            🔄 Refresh
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="search-bar-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-bar"
+          placeholder="Search by name, email, or message..."
+        />
+      </div>
+
+      <!-- Loading State -->
+      <div id="loadingState" class="loading-state hidden">
+        <div class="loader-spin"></div>
+        <p>Loading messages...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">📭</div>
+        <h3>No messages yet</h3>
+        <p>When someone fills out the contact form, their message will appear here.</p>
+      </div>
+
+      <!-- No Search Results -->
+      <div id="noResultsState" class="empty-state hidden">
+        <div class="empty-icon">🔍</div>
+        <h3>No results found</h3>
+        <p>Try a different search term.</p>
+      </div>
+
+      <!-- Messages Grid -->
+      <div id="messagesGrid" class="messages-grid"></div>
+
+    </main>
+  </div>
+
+  <!-- ===================== DELETE CONFIRM MODAL ===================== -->
+  <div id="deleteModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-icon">🗑️</div>
+      <h3 class="modal-title">Delete Message?</h3>
+      <p class="modal-text">This action cannot be undone. The message will be permanently removed from the database.</p>
+      <div class="modal-actions">
+        <button class="modal-btn modal-cancel" id="modalCancel">Cancel</button>
+        <button class="modal-btn modal-confirm" id="modalConfirm">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
